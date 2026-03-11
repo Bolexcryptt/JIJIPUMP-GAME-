@@ -1,0 +1,235 @@
+/* reset some defaults */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* remove tap highlight globally */
+body, button, input, img {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  /* default */
+  background: url('background.png') no-repeat center/cover;
+}
+
+#game {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* generic screen container */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+/* backgrounds for each screen */
+#home { background: url('homepage.png') no-repeat center/cover; }
+#leaderboard { background: url('leaderboard.png') no-repeat center/cover; }
+#game { background: url('background.png') no-repeat center/cover; }
+
+/* home page elements */
+#home h1 {
+  font-size: 3rem;
+  text-shadow: 2px 2px 5px #000;
+  margin-bottom: 0.5rem;
+}
+
+#home .instruction {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 3px #000;
+}
+
+#home, #game, #leaderboard {
+  z-index: 1;
+}
+#home { z-index: 2; }
+
+#home {
+  background: url('homepage.png') no-repeat center/cover;
+  background-color: #000; /* fallback if image missing */
+}
+
+#start-button .start-text {
+  display: block;
+  font-size: 1.2rem;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+  margin-top: 0.3rem;
+}
+
+#difficulty-select, #start-button {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+#difficulty-select label {
+  margin: 0 0.5rem;
+  font-size: 1.25rem;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+#start-button img {
+  width: 150px;
+  height: 150px;
+}
+
+#difficulty-select {
+  margin-bottom: 1.5rem;
+}
+#difficulty-select label {
+  margin: 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+#start-button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+}
+#start-button:focus {
+  outline: none;
+}
+#start-button img {
+  width: 150px;
+  height: 150px;
+}
+
+/* game screen units */
+#score-container {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+#lives-container {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 5px;
+}
+
+#lives-container img {
+  width: 32px;
+  height: 32px;
+}
+
+#falling-area {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.falling-object {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+
+#score-container {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+#tap-button {
+  width: 128px;
+  height: 128px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent; /* remove blue web on tap */
+  outline: none;
+}
+
+/* make it easier to tap on mobile */
+#tap-button:active {
+  transform: scale(0.95);
+}
+.floating-score{
+  position:absolute;
+  font-size:28px;
+  font-weight:bold;
+  color:#FFD700;
+  text-shadow:2px 2px 4px #000;
+  pointer-events:none;
+  animation:scorePop 0.8s forwards;
+}
+
+@keyframes scorePop{
+  0%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:translateY(-60px) scale(1.4);
+  }
+}
+.big-button{
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.big-button img{
+  width: 150px;
+  height: 150px;
+}
+
+.btn-text{
+  display:block;
+  color:#fff;
+  font-size:1.2rem;
+  text-shadow:1px 1px 3px #000;
+  margin-top:5px;
+}
+
+.big-button:active{
+  transform:scale(0.95);
+}
